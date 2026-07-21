@@ -1,0 +1,124 @@
+experiment_name: multiseed_30_a1_b2_c2_d2_e1
+data_path: data/synthetic/baseline_a1_b2_c2_d2_e1.xlsx
+sheet_name: null
+output_dir: results
+seed: 1
+device: auto
+
+col_x: Depth [L]
+col_t: Time [Day]
+col_theta: Moisture [-]
+depth_positive_downward: true
+
+layers:
+- top: 0.0
+  bottom: -50.0
+  soil: Silt
+- top: -50.0
+  bottom: -150.0
+  soil: Sand
+- top: -150.0
+  bottom: -400.0
+  soil: Sandy Loam
+
+net_layers:
+- 2
+- 128
+- 128
+- 128
+- 128
+- 128
+- 3
+
+# The manuscript's 30-seed ensemble uses 4,000 PDE collocation points per run.
+n_collocation: 4000
+mask_type: soft
+interface_k_initial: 5.0
+interface_k_stage1_max: 15.0
+interface_k_stage2_max: 20.0
+interface_buffer_cm: 1.5
+
+stage1_epochs: 10000
+stage2_epochs: 20000
+lbfgs_max_iter: 10000
+use_lbfgs: true
+refresh_collocation_every: 2000
+print_every: 2000
+
+stage1_lr: 0.001
+stage2_lr: 0.0005
+pde_weight_start: 0.0001
+pde_weight_end: 0.01
+grad_clip: 1.0
+
+loss_weights:
+  data: 100.0
+  vg: 10.0
+  pde: 0.01
+  prior: 0.001
+
+validation:
+  method: none
+  fraction: 0.2
+  depths_cm: []
+
+metadata:
+  reference_configuration: A1 = B2 = C2 = D2 = E1
+  experiment_type: 30-seed stability ensemble
+  scenario_id: A1
+  scenario_group: A infiltration
+  scenario_description: Baseline scenario
+  simulation_duration_days: 100
+  profile_depth_cm: 400
+  interfaces_cm_positive_downward:
+  - 50
+  - 150
+  observation_depths_cm_positive_downward:
+  - 0
+  - 10
+  - 20
+  - 30
+  - 40
+  - 60
+  - 80
+  - 100
+  - 120
+  - 140
+  - 160
+  - 260
+  - 380
+  multiseed:
+    seed_count: 30
+    seeds:
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+    - 16
+    - 17
+    - 18
+    - 19
+    - 20
+    - 21
+    - 22
+    - 23
+    - 24
+    - 25
+    - 26
+    - 27
+    - 28
+    - 29
+    - 30
+    collocation_points_per_run: 4000
+
